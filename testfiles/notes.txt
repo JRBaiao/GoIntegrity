@@ -1,0 +1,2 @@
+This is a controlled demonstration file.
+Copy the fixtures into demo/files before testing changes.

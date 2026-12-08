@@ -1,0 +1,16 @@
+$ gointegrity update --state-dir ./state
+Replace baseline for "/private/tmp/gointegrity-evidence-5c8ravfl/files"? Type yes to approve reviewed changes: Baseline update cancelled.
+[exit code: 0]
+
+$ gointegrity update --yes --state-dir ./state
+Baseline saved: "/private/tmp/gointegrity-evidence-5c8ravfl/state/data/baseline.json" (4 regular files in "/private/tmp/gointegrity-evidence-5c8ravfl/files")
+[exit code: 0]
+
+$ gointegrity scan --state-dir ./state
+Directory: "/private/tmp/gointegrity-evidence-5c8ravfl/files"
+2026-12-08T21:47:47Z | scanned=4 unchanged=4 modified=0 deleted=0 new=0 permissions=0 errors=0
+[OK] UNCHANGED          "config.txt": content and permissions match the baseline
+[OK] UNCHANGED          "new.txt": content and permissions match the baseline
+[OK] UNCHANGED          "notes.txt": content and permissions match the baseline
+[OK] UNCHANGED          "stable.txt": content and permissions match the baseline
+[exit code: 0]

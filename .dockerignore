@@ -1,0 +1,15 @@
+.git
+.github
+.agents
+.codex
+bin
+data
+logs
+reports
+demo
+testfiles
+docs
+*.log
+*.out
+README.md
+LICENSE

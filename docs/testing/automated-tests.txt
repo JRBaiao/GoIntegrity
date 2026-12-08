@@ -1,0 +1,20 @@
+$ go version
+go version go1.27.2 darwin/arm64
+[exit code: 0]
+
+$ go test -count=1 -race -cover ./...
+	gointegrity/cmd/gointegrity		coverage: 0.0% of statements
+ok  	gointegrity/internal/alerts	1.212s	coverage: 57.6% of statements
+ok  	gointegrity/internal/baseline	1.219s	coverage: 80.0% of statements
+ok  	gointegrity/internal/cli	1.270s	coverage: 73.1% of statements
+ok  	gointegrity/internal/hashing	1.195s	coverage: 100.0% of statements
+	gointegrity/internal/model		coverage: 0.0% of statements
+ok  	gointegrity/internal/monitor	1.206s	coverage: 93.3% of statements
+ok  	gointegrity/internal/reports	1.195s	coverage: 80.6% of statements
+ok  	gointegrity/internal/scanner	1.419s	coverage: 83.5% of statements
+ok  	gointegrity/internal/storage	1.410s	coverage: 57.6% of statements
+[exit code: 0]
+
+$ go vet ./...
+
+[exit code: 0]

@@ -1,0 +1,30 @@
+Fixture setup: copies of testfiles, plus stable.txt; notes.txt initially has mode 0644.
+
+$ gointegrity init --path ./files --state-dir ./state
+Baseline saved: "/private/tmp/gointegrity-evidence-5c8ravfl/state/data/baseline.json" (4 regular files in "/private/tmp/gointegrity-evidence-5c8ravfl/files")
+[exit code: 0]
+
+$ gointegrity scan --state-dir ./state
+Directory: "/private/tmp/gointegrity-evidence-5c8ravfl/files"
+2026-12-08T21:47:46Z | scanned=4 unchanged=4 modified=0 deleted=0 new=0 permissions=0 errors=0
+[OK] UNCHANGED          "config.txt": content and permissions match the baseline
+[OK] UNCHANGED          "notes.txt": content and permissions match the baseline
+[OK] UNCHANGED          "obsolete.txt": content and permissions match the baseline
+[OK] UNCHANGED          "stable.txt": content and permissions match the baseline
+[exit code: 0]
+
+$ printf '\nchanged setting\n' >> files/config.txt
+$ rm files/obsolete.txt
+$ printf 'new file\n' > files/new.txt
+$ chmod 600 files/notes.txt
+[exit code: 0]
+
+$ gointegrity scan --state-dir ./state
+Directory: "/private/tmp/gointegrity-evidence-5c8ravfl/files"
+2026-12-08T21:47:46Z | scanned=4 unchanged=1 modified=1 deleted=1 new=1 permissions=1 errors=0
+[HIGH] MODIFIED           "config.txt": sha256 changed from 95c9151bd31f69ead864cc109c15275d86f543b988a9157a8f3919a19f9ace96 to e2dc9a8a554dce5f34339f17af737dafd78a1f7ed0558c130999dbaf27393745
+[INFO] NEW                "new.txt": new regular file; sha256=0f15384d18789b1ebf3043dc7b6bc27273c8576373fbeb6f3e15854b588141c0 permissions=-rw-r--r--
+[MEDIUM] PERMISSION_CHANGED "notes.txt": permissions changed from -rw-r--r-- to -rw-------
+[HIGH] DELETED            "obsolete.txt": previously recorded regular file is missing
+[OK] UNCHANGED          "stable.txt": content and permissions match the baseline
+[exit code: 2]

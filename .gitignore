@@ -1,0 +1,24 @@
+# Build and test artifacts
+/bin/
+/gointegrity
+/gointegrity.exe
+*.test
+*.out
+coverage.*
+
+# Generated state (never commit local inventories or security logs)
+/data/*
+!/data/.gitkeep
+/logs/*
+!/logs/.gitkeep
+/reports/*
+!/reports/.gitkeep
+/fim-state/
+/demo/
+*.log
+
+# Local editor and OS files
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db

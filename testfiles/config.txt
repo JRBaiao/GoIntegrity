@@ -1,0 +1,3 @@
+# GoIntegrity demonstration configuration
+environment=demo
+logging=enabled

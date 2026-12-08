@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "scan_timestamp": "2026-12-08T21:47:46.824356Z",
+  "monitored_directory": "/private/tmp/gointegrity-evidence-5c8ravfl/files",
+  "summary": {
+    "total_files_scanned": 4,
+    "unchanged_files": 1,
+    "modified_files": 1,
+    "deleted_files": 1,
+    "new_files": 1,
+    "permission_changes": 1
+  },
+  "results": [
+    {
+      "path": "config.txt",
+      "event": "MODIFIED",
+      "details": "sha256 changed from 95c9151bd31f69ead864cc109c15275d86f543b988a9157a8f3919a19f9ace96 to e2dc9a8a554dce5f34339f17af737dafd78a1f7ed0558c130999dbaf27393745"
+    },
+    {
+      "path": "new.txt",
+      "event": "NEW",
+      "details": "new regular file; sha256=0f15384d18789b1ebf3043dc7b6bc27273c8576373fbeb6f3e15854b588141c0 permissions=-rw-r--r--"
+    },
+    {
+      "path": "notes.txt",
+      "event": "PERMISSION_CHANGED",
+      "details": "permissions changed from -rw-r--r-- to -rw-------"
+    },
+    {
+      "path": "obsolete.txt",
+      "event": "DELETED",
+      "details": "previously recorded regular file is missing"
+    },
+    {
+      "path": "stable.txt",
+      "event": "UNCHANGED",
+      "details": "content and permissions match the baseline"
+    }
+  ],
+  "security_alerts": [
+    {
+      "timestamp": "2026-12-08T21:47:46.824356Z",
+      "path": "config.txt",
+      "event": "MODIFIED",
+      "severity": "HIGH",
+      "details": "sha256 changed from 95c9151bd31f69ead864cc109c15275d86f543b988a9157a8f3919a19f9ace96 to e2dc9a8a554dce5f34339f17af737dafd78a1f7ed0558c130999dbaf27393745"
+    },
+    {
+      "timestamp": "2026-12-08T21:47:46.824356Z",
+      "path": "new.txt",
+      "event": "NEW",
+      "severity": "INFO",
+      "details": "new regular file; sha256=0f15384d18789b1ebf3043dc7b6bc27273c8576373fbeb6f3e15854b588141c0 permissions=-rw-r--r--"
+    },
+    {
+      "timestamp": "2026-12-08T21:47:46.824356Z",
+      "path": "notes.txt",
+      "event": "PERMISSION_CHANGED",
+      "severity": "MEDIUM",
+      "details": "permissions changed from -rw-r--r-- to -rw-------"
+    },
+    {
+      "timestamp": "2026-12-08T21:47:46.824356Z",
+      "path": "obsolete.txt",
+      "event": "DELETED",
+      "severity": "HIGH",
+      "details": "previously recorded regular file is missing"
+    }
+  ],
+  "scan_errors": []
+}
